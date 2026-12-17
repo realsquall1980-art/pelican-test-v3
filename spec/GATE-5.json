@@ -1,0 +1,14 @@
+{
+ "gate": "G5-deliver",
+ "status": "done",
+ "date": "2026-12-17",
+ "repo": "https://github.com/realsquall1980-art/pelican-test-v3 (public, main @ ci ffmpeg fix)",
+ "release": "v3.0.0 → pelican-test-v3.mp4 70921002B / film_mix.wav 24166844B / contact-sheet.jpg 666639B / verify.txt 2180B",
+ "digests": {
+  "mp4": "aa1c8f661f989d95c4a4c9a6032b214f725f976e373ebf63ea0db7621cdd3091",
+  "wav": "9b9bf593bc1ab64c616cab76dd170fc7a8747f6645a111960b3c9a297533b710",
+  "contact": "ce348549cf4cbdd93f96f73e8527061256eb23de998465f76958b2a4f9627b4a"
+ },
+ "old_repo": "realsquall1980-art/pelican-test archived (isArchived=true)",
+ "ci": "verify success (with ffmpeg installed on runner), release success"
+}
