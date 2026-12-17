@@ -70,3 +70,11 @@
 | B7 逐格抽帧 | 已查 | 7 点横计数/8 宾客/19 弹幕/9 进场/20 代码进度 9 格抽查 | out/g2/spot.jpg |
 
 **G2 验证**：`node tools/verify.mjs --det` → TOTAL 19, PASS 18, FAIL 0, SOFT 0, INFO 1（成片待 G4）；配乐 `audio/out/film_mix.wav` 137.000s / 44.1kHz / 立体声 / peak 0.791 / 0 削波。
+
+## G4 成片记录（2026-12-17）
+
+- 渲染：`node tools/render-parallel.mjs --fps 60 --jobs 6 --range 0:136.9833334 --out out/final_frames` → **8220 帧**，337.8 s（24.3 帧/s），errors=0
+- 编码：`bash tools/encode.sh` → `out/pelican-test-v3.mp4`：1920×1080 / 60 fps / h264 High / yuv420p / AAC 48 kHz 立体声 / **137.000 s** / 70,921,002 B（4.14 Mbps）
+- 验证：`node tools/verify.mjs --strict --det` → **TOTAL 21 · PASS 21 · FAIL 0 · SOFT 0 · INFO 0**，含全片解码零错误、spec-diff 20/20、确定性 3 帧 sha256 一致
+- 成片抽帧复核：out/g4_88.98.jpg（14 末拍绿影）/ out/g4_89.02.jpg（15 屏内接续）/ out/contact-sheet.jpg（每 4 s 共 35 格）
+- 本地 git：`2976bdb`（源码 + 文档 + 成片 + 配乐 + 接触表；out/final_frames 不入库）

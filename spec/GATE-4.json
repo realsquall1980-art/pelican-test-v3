@@ -1,0 +1,11 @@
+{
+ "gate": "G4-final-render",
+ "status": "done",
+ "date": "2026-12-17",
+ "mp4": "out/pelican-test-v3.mp4 (70921002 B, 1920x1080 60fps h264 yuv420p + AAC 48k, 137.000s)",
+ "frames": 8220,
+ "render_secs": 337.8,
+ "verify": "TOTAL 21 PASS 21 FAIL 0 SOFT 0 INFO 0",
+ "git": "2976bdb",
+ "next": "G5 交付：GitHub 仓库/Release 处置待用户拍板（错版 realsquall1980-art/pelican-test 归档或替换；v3 是否新建公开仓库）"
+}
