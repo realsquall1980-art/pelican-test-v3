@@ -1,0 +1,17 @@
+{
+ "gate": "G1-baseline-and-gap",
+ "status": "done",
+ "date": "2026-12-17",
+ "baseline": "v2-baseline（pelican-test-reboot 源码拷贝）",
+ "verify": "TOTAL 14 PASS 12 FAIL 0 SOFT 0 INFO 2（node tools/verify.mjs --det）",
+ "outputs": [
+  "spec/GAP.md",
+  "tools/verify.mjs",
+  "out/g1/eras_hi.jpg",
+  "out/g1/t14_15.jpg",
+  "out/g1/intro_outro.jpg",
+  "out/g1/intro_crop.png",
+  "out/g1/title_6.4_crop.png"
+ ],
+ "next": "G2：按 GAP.md A1–A6 / B1–B7 修（先 A1 A2 标题卡、A3 水墨共用、A4 通电转场、A5/A6 配乐；再 B1–B7）"
+}

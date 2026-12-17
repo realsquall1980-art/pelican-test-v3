@@ -1,0 +1,22 @@
+{
+  "name": "pelican-test-v3",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "description": "《鹈鹕测试》v3 — 137 秒纯代码动画短片：一只鹈鹕骑车穿过 20 个时代（p5.js + p5.brush + Web Audio）",
+  "scripts": {
+    "serve": "python3 -m http.server 8080",
+    "still": "node tools/render.mjs --still",
+    "film": "node tools/render-parallel.mjs --fps 60 --jobs 6 --out out/final_frames",
+    "audio": "node tools/render-audio.mjs",
+    "encode": "bash tools/encode.sh",
+    "verify": "node tools/verify.mjs --strict --det"
+  },
+  "dependencies": {
+    "p5": "^2.3.4",
+    "p5.brush": "^2.2.3"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

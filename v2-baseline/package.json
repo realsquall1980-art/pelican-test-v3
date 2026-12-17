@@ -1,0 +1,19 @@
+{
+  "name": "pelican-test-reboot",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "《鹈鹕测试》重启版：一只鹈鹕骑自行车穿过 20 种艺术风格，纯代码动画短片",
+  "scripts": {
+    "serve": "node tools/serve.mjs",
+    "still": "node tools/render.mjs --still",
+    "film": "node tools/render.mjs --film"
+  },
+  "dependencies": {
+    "p5": "^2.3.4",
+    "p5.brush": "^2.2.3"
+  },
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
+}

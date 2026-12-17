@@ -1,0 +1,7 @@
+node_modules/
+out/final_frames/
+out/_det/
+out/still_*.jpg
+out/g*/
+*.log
+.DS_Store

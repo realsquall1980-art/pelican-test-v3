@@ -1,0 +1,23 @@
+[HARD] spec: spec.json 可读，20 条原文 — 20 条；基准 spec/SOURCE.md 10515 B
+[HARD] spec-diff: 20 个版块名+年代与原文逐条一致（顺序一致） — 20/20
+[HARD] spec-diff: 时间轴常数（120BPM / 5+20×6+12=137s / 20 块） — {"BPM":120,"INTRO_END":5,"SCENE_DUR":6,"OUTRO_START":125,"OUTRO_DUR":12,"TOTAL":137,"N":20}
+[HARD] 结构: src/kit, src/beat, src/rig, src/scenes/*, vendor, audio, briefs 齐全
+[HARD] 结构: 20 个场景文件存在且在 src/scenes/index.js 注册（每版块一个文件）
+[HARD] 技术路线: p5.js + p5.brush 已 vendor 并接入 index.html（含许可文件）
+[HARD] 结构: 骨架木偶 pose()/drawSkel() 在 src/rig/pelican.js（同一套姿势交给各风格画）
+[HARD] 确定性卫生: src 无 Math.random / Date.now / performance.now（纯函数 t 渲染） — 29 个文件
+[HARD] 卫生: src 无外链 URL（0 外部素材）
+[HARD] 卫生: src 不引用位图/音频素材（0 图片 / 0 音频采样）
+[HARD] 版权卫生: 场景源码无真实平台/品牌/受保护角色名（虚构界面） — 扫描 25 个词
+[HARD] A1/A2: 20 格时代风标题卡集中在 src/titles.js 并接入主调度 — 20 条配方；字号 36/20/19
+[HARD] A3: 水墨共用渲染 src/ink（宣纸底/墨阶/晕染/飞白/朱印）被 3/4/5/6/9 全部引用
+[HARD] A4: 14→15 通电转场（14 末拍不滑出 + 影子轮廓磷光绿 + 15 不淡入硬切接续）
+[HARD] A5: 8-bit 第二方波（harm 通道：低五度脉冲 + 八度回声）已排程
+[HARD] A6: Outro 齐奏调用 19 个时代的 lead 乐器（除 17 蒸汽波磁带） — 19 件
+[HARD] B2/B5/B6: 面板 60Hz、撒哈拉吟唱共振峰 chant()、蒸汽波离场回 1.0
+[HARD] 成片: 1920×1080 60fps h264 yuv420p + AAC + 137.0s — out/pelican-test-v3.mp4: h264 1920x1080 60/1 yuv420p / aac 48000Hz / 137.000s / 67.64MB
+[HARD] 成片: 全片解码零错误
+[HARD] 配乐: audio/out/film_mix.wav 立体声 44.1/48kHz（原文未限采样率） — pcm_s16le 44100Hz 2ch
+[HARD] 确定性: 3 个时刻同帧两次渲染 sha256 相同 — t=8.5:43bea4a858320f85 t=39:7c266bfcadb60bd7 t=128:88cff246dc503fab
+
+TOTAL 21  PASS 21  FAIL 0  SOFT-WARN 0  INFO 0

@@ -1,0 +1,34 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="vendor/p5.min.js"></script><script src="vendor/p5.brush.js"></script>
+</head><body style="margin:0"><div id="h"></div>
+<script>
+// 终测（目标架构）：主画布 1920×1080 WEBGL；2D 离屏面板经 image() 合成；brush 直接画主画布。
+// 这正是参考项目跑通全片的结构。判据：brush 铅笔线在 1920×1080 下可见。
+window.__z = { done: false };
+new p5((p) => {
+  let panel2d = null;
+  p.setup = () => {
+    p.createCanvas(1920, 1080, p.WEBGL);
+    p.pixelDensity(1);
+    brush.instance(p);
+    brush.load();
+    panel2d = p.createImage(400, 400);
+    const x = panel2d.drawingContext;
+    x.fillStyle = '#8a4a2b'; x.fillRect(0, 0, 400, 400);
+    x.fillStyle = '#fff'; x.font = '700 34px serif'; x.fillText('撒哈拉岩画', 24, 200);
+  };
+  p.draw = () => {
+    p.background('#1d1a16');
+    p.push(); p.noTint(); p.image(panel2d, -700, -340, 400, 400); p.pop();  // 2D 面板
+    brush.scaleBrushes(1.5);
+    brush.set('HB', '#2b2620', 6);
+    // 中心原点坐标：一条铅笔长曲线 + 圆（必须画在画布内）
+    brush.noFill();
+    brush.line(100, 300, 800, -300);
+    brush.circle(500, 0, 200);
+    if (p.frameCount >= 3) { window.__z.done = true; p.noLoop(); }
+  };
+}, document.getElementById('h'));
+</script>
+</body></html>

@@ -1,0 +1,17 @@
+{
+ "gate": "G1-confirm-spec",
+ "status": "approved",
+ "created": "2026-12-17",
+ "what": "规格抄卷完成：spec/SOURCE.md（4250 字原文逐字）+ spec/spec.json（20 条机器可读）+ spec/FIDELITY.md（对照表）",
+ "awaiting": "用户一句『对』（或修改意见）",
+ "on_approve": "开 G1：拷 v2 基线到本项目 → 写 verify 的 spec-diff 检查 → 逐条盘点 v2 对原文 20 条 + 硬约束的 gap 清单",
+ "proposed_route": {
+  "base": "projects/pelican-test-reboot（v2，Maya 12/7）：20 格清单 20/20 对原文",
+  "engine": "p5.js 2.3.4 + p5.brush（沿用原文要求与 v2 管线）；60fps",
+  "render": "puppeteer-core 整页截图 → ffmpeg libx264 crf18 + AAC",
+  "audio": "沿用 audio/score.js（WebAudio 实时 + OfflineAudioContext 离线），逐项核原文 20 种乐器/蒸汽波 4 步法/8-bit 四声道",
+  "new_dir": "/Volumes/Hermes扩展盘/QuantOS2/projects/pelican-test-v3",
+  "discard": "workspace/pelican-test（12/16 错版）作废；GitHub realsquall1980-art/pelican-test 处置待用户拍板"
+ },
+ "approved": "2026-12-17 用户回复「对」"
+}

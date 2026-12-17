@@ -1,0 +1,19 @@
+{
+ "gate": "G2-gap-fixes",
+ "status": "done",
+ "date": "2026-12-17",
+ "verify": "TOTAL 19 PASS 18 FAIL 0 SOFT 0 INFO 1 (node tools/verify.mjs --det)",
+ "artifacts": [
+  "out/g2/titles_sheet.jpg",
+  "out/g2/titles_zoom.jpg",
+  "out/g2/ink5.jpg",
+  "out/g2/t14_15.jpg",
+  "out/g2/intro.jpg",
+  "out/g2/outro.jpg",
+  "out/g2/outro_pass.jpg",
+  "out/g2/spot.jpg",
+  "out/g2/eras_hi.jpg",
+  "audio/out/film_mix.wav"
+ ],
+ "next": "G3 音乐对拍（逐项核 20 种乐器/蒸汽波4步法/8-bit四声道/Outro齐奏 → 需听感复核）；G4 全片 60fps 渲染+编码+verify --strict"
+}

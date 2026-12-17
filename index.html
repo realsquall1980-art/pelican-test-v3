@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh"><head><meta charset="utf-8">
+<title>鹈鹕测试 · 预览</title>
+<link rel="icon" href="data:,">
+<style>
+  html,body{margin:0;background:#0c0b0a;color:#e8e0cd;font-family:"PingFang SC",sans-serif;height:100%}
+  #wrap{display:flex;flex-direction:column;height:100%}
+  #stage{flex:1;display:flex;align-items:center;justify-content:center;min-height:0;overflow:hidden}
+  #frame{position:relative;aspect-ratio:16/9;max-width:100%;max-height:100%}
+  #frame canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #fg{z-index:3}
+  #gl{position:absolute;inset:0;z-index:2}
+  #gl canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  body.render{overflow:hidden}
+  body.render #bar{display:none}
+  body.render #stage{padding:0}
+  body.render #frame{width:1920px;height:1080px;max-width:none;max-height:none}
+  #bar{padding:10px 16px 14px;background:#17140f;border-top:1px solid #2c261d}
+  #row{display:flex;align-items:center;gap:12px}
+  button{background:#3a2f20;color:#f0e6cf;border:1px solid #5c4a2e;border-radius:6px;padding:6px 14px;font-size:15px;cursor:pointer}
+  #seek{flex:1}
+  #label{font-size:14px;min-width:280px;text-align:right;color:#c9b98f}
+</style>
+<script src="vendor/p5.min.js"></script>
+<script src="vendor/p5.brush.js"></script>
+</head><body>
+<div id="wrap">
+  <div id="stage"><div id="frame">
+    <canvas id="base" width="1920" height="1080"></canvas>
+    <div id="gl"></div>
+    <canvas id="fg" width="1920" height="1080"></canvas>
+  </div></div>
+  <div id="bar"><div id="row">
+    <button id="play">▶ 播放</button>
+    <input id="seek" type="range" min="0" max="1000" value="0">
+    <span id="label">—</span>
+  </div></div>
+</div>
+<script type="module">
+import { renderBack, renderBrush, renderFront, SCENES, TOTAL, segment } from './src/main.js';
+
+// 三层：base 2D 背景 / gl = p5 WEBGL 笔触（brush 全局单例，全页唯一 p5 实例）/ fg 2D 前景。
+// 取帧=对整屏截图（render 模式整屏恰为 1920×1080）；WEBGL 只能走合成器读回（实测）。
+const RENDER = new URLSearchParams(location.search).has('render');
+if (RENDER) document.body.classList.add('render');
+
+const bgCtx = document.getElementById('base').getContext('2d');
+const fgCtx = document.getElementById('fg').getContext('2d');
+const seekEl = document.getElementById('seek');
+const label = document.getElementById('label');
+const playBtn = document.getElementById('play');
+
+let t = 0, playing = false, last = 0, glReady = false, warmed = false, p5inst = null;
+
+new p5((p) => {
+  p.setup = () => {
+    p.createCanvas(1920, 1080, p.WEBGL);
+    p.pixelDensity(1);
+    p.clear();
+    brush.instance(p);
+    brush.load();
+    if (RENDER) p.noLoop();
+    p5inst = p;
+    glReady = true;
+  };
+  p.draw = () => {
+    p.randomSeed(1337); p.noiseSeed(1337);   // 笔触只依赖 t（p5 模式下 brush 用 p5 随机源）
+    renderBrush(p, t);
+  };
+}, document.getElementById('gl'));
+
+function paintLabel() {
+  const s = segment(t);
+  label.textContent = (s.kind === 'scene' ? `${String(s.index + 1).padStart(2, '0')} ${SCENES[s.index].zh}`
+    : s.kind === 'intro' ? 'Intro' : 'Outro') + `  ${t.toFixed(2)}s / ${TOTAL.toFixed(1)}s`;
+  if (!playing) seekEl.value = String(Math.round((t / TOTAL) * 1000));
+}
+
+// p5.brush 吞页面第一帧（惰性初始化）→ 首次先热身。
+window.__seek = async (tt) => {
+  t = Math.min(TOTAL, Math.max(0, tt));
+  renderBack(bgCtx, t);
+  paintLabel();
+  if (glReady) {
+    if (!warmed) { warmed = true; const pr = p5inst.redraw(); if (pr && pr.then) await pr; }
+    const pr = p5inst.redraw();
+    if (pr && pr.then) await pr; else await new Promise((r) => requestAnimationFrame(r));
+  }
+  renderFront(fgCtx, t);
+};
+window.__ready = () => glReady;
+
+// —— 实时配乐：Web Audio 时钟为主时钟（音画同源，天然对拍）
+let AC = null, aT0 = 0, aAnchor = 0, tapeP = null;
+async function startAudio(fromT) {
+  stopAudio();
+  AC = new AudioContext();
+  const { scheduleFilm, makeTape } = await import('./audio/score.js');
+  tapeP = makeTape().catch(() => null);
+  const master = AC.createGain(); master.gain.value = 0.9;
+  const comp = AC.createDynamicsCompressor();
+  comp.threshold.value = -14; comp.knee.value = 8; comp.ratio.value = 3;
+  comp.attack.value = 0.004; comp.release.value = 0.25;
+  master.connect(comp).connect(AC.destination);
+  aAnchor = AC.currentTime; aT0 = fromT;
+  scheduleFilm(AC, master, aAnchor - fromT, tapeP);
+  if (AC.state === 'suspended') await AC.resume();
+}
+function stopAudio() { if (AC) { AC.close(); AC = null; } }
+function audioTime() { return AC ? aT0 + (AC.currentTime - aAnchor) : null; }
+
+function loop(ts) {
+  if (!playing) return;
+  const at = audioTime();
+  const nt = at != null ? at : t + 1 / 60;
+  if (nt >= TOTAL) { window.__seek(TOTAL); playing = false; stopAudio(); playBtn.textContent = '▶ 播放'; paintLabel(); return; }
+  window.__seek(nt);
+  requestAnimationFrame(loop);
+}
+playBtn.onclick = async () => {
+  playing = !playing; last = 0;
+  playBtn.textContent = playing ? '⏸ 暂停' : '▶ 播放';
+  if (playing) { if (t >= TOTAL - 0.01) { t = 0; window.__seek(0); } await startAudio(t); requestAnimationFrame(loop); }
+  else stopAudio();
+};
+seekEl.oninput = async () => { playing = false; stopAudio(); playBtn.textContent = '▶ 播放'; window.__seek(seekEl.value / 1000 * TOTAL); };
+
+const q0 = new URLSearchParams(location.search);
+if (q0.has('t')) window.__seek(parseFloat(q0.get('t')));
+window.__TOTAL = TOTAL;
+window.__SCENES = SCENES;
+window.__segment = segment;
+</script>
+</body></html>
