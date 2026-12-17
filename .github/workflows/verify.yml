@@ -17,5 +17,7 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "20"
+      - name: Install ffmpeg (for ffprobe checks)
+        run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
       - name: Verify (spec-diff + hygiene + artifacts, no Chrome)
         run: node tools/verify.mjs
